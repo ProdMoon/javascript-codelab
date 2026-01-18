@@ -44,4 +44,26 @@ program
     checkIfPassed(passedArray);
   });
 
+program
+  .command('1-3')
+  .description('Level 1 - 3. 부가가치세 포함 가격 계산하기')
+  .action(async () => {
+    const module = await import('./level-1/3-get-price-not-working.js')
+    const { getPriceNotWorking } = module;
+    console.log('Running test...');
+    
+    const passedArray = [];
+    passedArray.push(assertEqual(getPriceNotWorking(10000), 11000));
+    passedArray.push(assertEqual(getPriceNotWorking(70000), 77000));
+    passedArray.push(assertEqual(getPriceNotWorking(9000), 9900));
+    passedArray.push(assertEqual(getPriceNotWorking('10000'), 11000));
+    passedArray.push(assertEqual(getPriceNotWorking('70000'), 77000));
+    passedArray.push(assertEqual(getPriceNotWorking('9000'), 9900));
+    passedArray.push(assertEqual(getPriceNotWorking('10,000'), 11000));
+    passedArray.push(assertEqual(getPriceNotWorking('70,000'), 77000));
+    passedArray.push(assertEqual(getPriceNotWorking('9,000'), 9900));
+
+    checkIfPassed(passedArray);
+  });
+
 program.parse(process.argv);
